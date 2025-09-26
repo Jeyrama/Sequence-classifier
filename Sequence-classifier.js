@@ -24,3 +24,5 @@ function sequenceClassifier(arr) {
   if (arr.slice(1).every((num, i) => num <= arr[i])) return 4
   return 0
 }
+
+// or
