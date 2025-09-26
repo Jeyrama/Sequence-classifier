@@ -26,3 +26,31 @@ function sequenceClassifier(arr) {
 }
 
 // or
+
+const UNORDERED = 0;
+const STRICTLY_INCREASING = 1;
+const NOT_DECREASING = 2;
+const STRICTLY_DECREASING = 3;
+const NOT_INCREASING = 4;
+const CONSTANT = 5;
+
+function sequenceClassifier(arr) {
+  let increasing = false;
+  let decreasing = false;
+  let equal = false;
+  
+  arr.forEach((e, i) => {
+    if (i > 0) {
+      increasing |= e > arr[i-1];
+      decreasing |= e < arr[i-1];
+      equal |= e === arr[i-1];
+    }
+  });
+  
+  if (increasing && decreasing) return UNORDERED;
+  if (increasing && !equal) return STRICTLY_INCREASING;
+  if (increasing) return NOT_DECREASING;
+  if (decreasing && !equal) return STRICTLY_DECREASING;
+  if (decreasing) return NOT_INCREASING;
+  return CONSTANT;
+}
