@@ -15,3 +15,12 @@ You can expect all the inputs to be non-empty and completely numerical arrays/li
 
 
 // Solution
+
+function sequenceClassifier(arr) {
+  if (arr.every((num) => num === arr[0])) return 5
+  if (arr.slice(1).every((num, i) => num > arr[i])) return 1
+  if (arr.slice(1).every((num, i) => num >= arr[i])) return 2
+  if (arr.slice(1).every((num, i) => num < arr[i])) return 3
+  if (arr.slice(1).every((num, i) => num <= arr[i])) return 4
+  return 0
+}
