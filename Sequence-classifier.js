@@ -12,3 +12,6 @@ Code 	Type 	        Example
 
 You can expect all the inputs to be non-empty and completely numerical arrays/lists - no need to validate the data; do not go for sloppy code, as rather large inputs might be tested.
 */
+
+
+// Solution
